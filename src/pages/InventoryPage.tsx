@@ -123,14 +123,15 @@ export default function InventoryPage() {
 
       <section className="py-10 lg:py-14 bg-[#F8FAFC] min-h-[65vh]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          {/* Mandatory Demo Content Disclosure Banner */}
+          {/* Inventory Status Notice */}
           <div
             role="note"
             className="bg-white border border-zinc-200 rounded-lg px-4 sm:px-5 py-3.5 text-xs sm:text-sm text-zinc-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
           >
             <p>
-              <strong className="font-semibold text-zinc-950">Demo Showcase Notice:</strong>{' '}
-              {inventory.disclaimer}
+              <strong className="font-semibold text-zinc-950">Inventory Note:</strong>{' '}
+              Vehicles marked <span className="font-semibold text-emerald-700">Available</span> are live showroom stock; entries tagged{' '}
+              <span className="font-semibold text-[#126AA2]">Sample Listing (Demo)</span> are demonstration examples only.
             </p>
             <span className="text-xs font-mono text-zinc-500 whitespace-nowrap shrink-0">
               {business.contact.phoneDisplay}
@@ -181,7 +182,7 @@ export default function InventoryPage() {
               <div className="md:col-span-4 flex items-center justify-between md:justify-end gap-4">
                 <p className="text-sm text-zinc-600 tabular-nums">
                   Showing <strong className="text-zinc-950">{filteredVehicles.length}</strong> of{' '}
-                  {inventory.vehicles.length} sample cars
+                  {inventory.vehicles.length} vehicles
                 </p>
                 {hasActiveFilters && (
                   <button

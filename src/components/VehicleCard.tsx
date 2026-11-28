@@ -48,7 +48,11 @@ export default function VehicleCard({ vehicle }: VehicleCardProps) {
           <span className="font-medium text-zinc-600 truncate">
             {vehicle.brand} <span aria-hidden="true">·</span> {vehicle.bodyType}
           </span>
-          <span className="text-[#126AA2] font-semibold whitespace-nowrap shrink-0">
+          <span
+            className={`font-semibold whitespace-nowrap shrink-0 ${
+              vehicle.isDemoSample ? 'text-[#126AA2]' : 'text-emerald-700'
+            }`}
+          >
             {vehicle.availabilityStatus}
           </span>
         </div>
@@ -91,7 +95,9 @@ export default function VehicleCard({ vehicle }: VehicleCardProps) {
         {/* Asking Price + Actions */}
         <div className="mt-5 pt-4 border-t border-zinc-200 flex items-baseline justify-between gap-3">
           <div>
-            <span className="text-xs text-zinc-500 block">Sample Asking Price</span>
+            <span className="text-xs text-zinc-500 block">
+              {vehicle.isDemoSample ? 'Sample Asking Price' : 'Asking Price'}
+            </span>
             <span className="text-xl font-bold text-zinc-950 font-display tabular-nums">
               {vehicle.priceDisplay}
             </span>

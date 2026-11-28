@@ -169,7 +169,7 @@ export default function CarDetailsPage() {
             className="inline-flex items-center gap-1.5 font-semibold text-[#126AA2] hover:underline whitespace-nowrap shrink-0"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-            <span>All Sample Cars</span>
+            <span>All Inventory</span>
           </Link>
         </div>
       </div>
@@ -177,15 +177,17 @@ export default function CarDetailsPage() {
       {/* Main Vehicle Details Module */}
       <section className="py-8 lg:py-12 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Sample Listing Disclosure */}
-          <div
-            role="note"
-            className="mb-8 px-4 py-3 bg-[#EFF8FF] border border-[#1B86C9]/25 rounded-md text-xs sm:text-sm text-zinc-800"
-          >
-            <strong className="font-semibold text-[#0B3C5D]">Sample Demonstration Listing:</strong>{' '}
-            This vehicle profile demonstrates layout, specifications, and SEO structure. It is not live available inventory—call or WhatsApp{' '}
-            <span className="font-semibold tabular-nums">{business.contact.phoneDisplay}</span> to check current cars at our Nashik showroom.
-          </div>
+          {/* Demo Disclosure only shown for sample demo listings */}
+          {vehicle.isDemoSample && (
+            <div
+              role="note"
+              className="mb-8 px-4 py-3 bg-[#EFF8FF] border border-[#1B86C9]/25 rounded-md text-xs sm:text-sm text-zinc-800"
+            >
+              <strong className="font-semibold text-[#0B3C5D]">Sample Demonstration Listing:</strong>{' '}
+              This vehicle profile demonstrates layout, specifications, and SEO structure. It is not live available inventory—call or WhatsApp{' '}
+              <span className="font-semibold tabular-nums">{business.contact.phoneDisplay}</span> to check current cars at our Nashik showroom.
+            </div>
+          )}
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             {/* Left Column: Multi-Photo Gallery */}
@@ -236,7 +238,7 @@ export default function CarDetailsPage() {
               </div>
 
               {/* Thumbnails */}
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-3 sm:grid-cols-5 gap-2.5">
                 {vehicle.images.map((img, idx) => (
                   <button
                     key={img.caption}
@@ -257,7 +259,7 @@ export default function CarDetailsPage() {
                         className="w-full h-full object-cover"
                       />
                     </div>
-                    <p className="px-2.5 py-1.5 text-xs font-medium text-zinc-700 truncate bg-white">
+                    <p className="px-2 py-1.5 text-xs font-medium text-zinc-700 truncate bg-white">
                       {img.caption}
                     </p>
                   </button>
@@ -272,7 +274,11 @@ export default function CarDetailsPage() {
                   <span className="font-semibold text-zinc-600">
                     {vehicle.brand} <span aria-hidden="true">·</span> {vehicle.bodyType}
                   </span>
-                  <span className="font-semibold text-[#126AA2]">
+                  <span
+                    className={`font-semibold ${
+                      vehicle.isDemoSample ? 'text-[#126AA2]' : 'text-emerald-700'
+                    }`}
+                  >
                     {vehicle.availabilityStatus}
                   </span>
                 </div>
@@ -285,7 +291,9 @@ export default function CarDetailsPage() {
 
               <div className="pt-4 border-t border-zinc-200 flex items-baseline justify-between gap-4">
                 <div>
-                  <span className="text-xs text-zinc-500 block">Sample Asking Price</span>
+                  <span className="text-xs text-zinc-500 block">
+                    {vehicle.isDemoSample ? 'Sample Asking Price' : 'Asking Price (Slightly Negotiable)'}
+                  </span>
                   <span className="text-3xl font-bold text-zinc-950 font-display tabular-nums">
                     {vehicle.priceDisplay}
                   </span>
@@ -389,7 +397,7 @@ export default function CarDetailsPage() {
 
             <div className="lg:col-span-5">
               <EnquiryForm
-                defaultCarInterest={`${vehicle.year} ${vehicle.brand} ${vehicle.model} (Sample Reference)`}
+                defaultCarInterest={`${vehicle.year} ${vehicle.brand} ${vehicle.model}${vehicle.isDemoSample ? ' (Sample Reference)' : ''}`}
                 compact
               />
             </div>
@@ -397,11 +405,11 @@ export default function CarDetailsPage() {
         </div>
       </section>
 
-      {/* Related Sample Vehicles */}
+      {/* Related Vehicles */}
       <section className="py-14 bg-[#F8FAFC] border-t border-zinc-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between gap-4 mb-8">
-            <h2 className="text-2xl font-bold text-zinc-950">More Sample Vehicles</h2>
+            <h2 className="text-2xl font-bold text-zinc-950">More Vehicles</h2>
             <Link
               to="/inventory"
               className="text-sm font-semibold text-[#126AA2] hover:underline"

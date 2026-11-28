@@ -155,8 +155,13 @@ export default function EnquiryForm({
           <option value="SUV / MPV (₹10L – ₹25L)">SUV / MPV Segment</option>
           <option value="Luxury Car">Luxury Pre-Owned Segment</option>
           {inventory.vehicles.map((v) => (
-            <option key={v.id} value={`${v.year} ${v.brand} ${v.model} (Sample Reference)`}>
-              Sample Ref: {v.year} {v.brand} {v.model}
+            <option
+              key={v.id}
+              value={`${v.year} ${v.brand} ${v.model}${v.isDemoSample ? ' (Sample Reference)' : ''}`}
+            >
+              {v.isDemoSample
+                ? `Sample Ref: ${v.year} ${v.brand} ${v.model}`
+                : `${v.year} ${v.brand} ${v.model} (${v.priceDisplay})`}
             </option>
           ))}
         </select>

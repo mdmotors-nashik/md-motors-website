@@ -3,6 +3,66 @@
   "disclaimer": "All vehicles listed below are realistic sample listings created purely to demonstrate layout, filtering, individual vehicle pages, and structured feed readiness. Contact MD Motors directly for current live showroom stock.",
   "vehicles": [
     {
+      "id": "mdm-vw-polo-highline-2013",
+      "slug": "volkswagen-polo-highline-2013",
+      "isDemoSample": false,
+      "featured": true,
+      "brand": "Volkswagen",
+      "model": "Polo Highline",
+      "variant": "1.2 TDI Diesel · 1199 cc (74 bhp)",
+      "title": "2013 Volkswagen Polo Highline 1.2 TDI",
+      "bodyType": "Hatchback",
+      "year": 2013,
+      "fuelType": "Diesel",
+      "transmission": "5-Speed Manual",
+      "kilometres": 45000,
+      "ownership": "1st Owner",
+      "priceINR": 371000,
+      "priceDisplay": "₹3,71,000",
+      "availabilityStatus": "Available",
+      "feedAvailability": "in_stock",
+      "condition": "used",
+      "color": "Pepper Grey Metallic",
+      "registration": "MD Motors, Nashik (MH-02)",
+      "insurance": "Valid till December 2026",
+      "description": "Available at MD Motors, Nashik: December 2013 Volkswagen Polo Highline 1.2 TDI powered by the 1199 cc 1.2L TDI Diesel engine (74 bhp) paired with a 5-Speed Manual transmission. 1st Owner vehicle with 45,000 km driven (with complete service history) and insurance valid till December 2026. Asking price ₹3,71,000 (Slightly Negotiable).",
+      "highlights": [
+        "1st Owner · December 2013 Model",
+        "45,000 km with Full Service History",
+        "1199 cc 1.2L TDI Diesel (74 bhp) · 5-Speed Manual",
+        "Valid Insurance till December 2026",
+        "Dual Airbags & ABS",
+        "Alloy Wheels, Climate Control AC & Multi-Function Steering Wheel"
+      ],
+      "images": [
+        {
+          "src": "/assets/aistudio/polo-2013-front_43838edf.jpg",
+          "alt": "2013 Volkswagen Polo Highline 1.2 TDI front view at MD Motors Nashik",
+          "caption": "Front View"
+        },
+        {
+          "src": "/assets/aistudio/polo-2013-side_ab5aac28.jpg",
+          "alt": "2013 Volkswagen Polo Highline 1.2 TDI side three-quarter exterior view",
+          "caption": "Side Profile"
+        },
+        {
+          "src": "/assets/aistudio/polo-2013-seats_203c72e8.jpg",
+          "alt": "2013 Volkswagen Polo Highline clean rear fabric seats interior",
+          "caption": "Rear Seats"
+        },
+        {
+          "src": "/assets/aistudio/polo-2013-backside_451cf91d.jpg",
+          "alt": "2013 Volkswagen Polo Highline 1.2 TDI rear three-quarter view",
+          "caption": "Rear View"
+        },
+        {
+          "src": "/assets/aistudio/polo-2013-interior_756ea5f4.jpg",
+          "alt": "2013 Volkswagen Polo Highline dashboard, climate control AC, and multi-function steering wheel",
+          "caption": "Dashboard & Cabin"
+        }
+      ]
+    },
+    {
       "id": "mdm-demo-swift-2020",
       "slug": "maruti-swift-vxi-2020",
       "isDemoSample": true,
