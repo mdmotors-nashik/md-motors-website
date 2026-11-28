@@ -1,0 +1,37 @@
+{
+  "businessName": "MD Motors",
+  "fullTitle": "MD Motors – The Best Used Car Mall in Nashik",
+  "tagline": "The Best Used Car Mall in Nashik.",
+  "logoSubline": "The Car's Nation",
+  "category": "Used Car Dealership / Pre-Owned Cars",
+  "experienceYears": "10+",
+  "description": "MD Motors is a destination for quality pre-owned and second-hand cars in Nashik. We offer a wide selection of inspected used vehicles, including hatchbacks, sedans, SUVs and luxury cars, catering to different budgets and customer requirements. Our focus is on quality assurance, transparent information and personalized customer assistance.",
+  "address": {
+    "line1": "Aurangabad Road, Nandur Naka",
+    "city": "Nashik",
+    "state": "Maharashtra",
+    "postalCode": "422003",
+    "country": "India",
+    "formatted": "Aurangabad Road, Nandur Naka, Nashik, Maharashtra 422003, India"
+  },
+  "contact": {
+    "phoneDisplay": "+91 74982 65885",
+    "phoneHref": "+917498265885",
+    "whatsappNumber": "917498265885",
+    "googleMapsQuery": "MD+Motors+Aurangabad+Road+Nandur+Naka+Nashik+Maharashtra+422003+India",
+    "googleMapsEmbedQuery": "Aurangabad+Road,+Nandur+Naka,+Nashik,+Maharashtra+422003,+India"
+  },
+  "businessHours": {
+    "editableNotice": "Business hours are currently editable placeholders and have not yet been finalized. Please call or WhatsApp +91 74982 65885 to confirm showroom timings before visiting.",
+    "isConfirmed": false,
+    "schedule": [
+      { "day": "Monday – Saturday", "hours": "10:00 AM – 8:00 PM (To be confirmed)" },
+      { "day": "Sunday", "hours": "10:30 AM – 6:30 PM (To be confirmed)" }
+    ]
+  },
+  "logos": {
+    "lightBg": "/assets/aistudio/md_motors_New_Logo__2__922aed40.png",
+    "darkBg": "/assets/aistudio/black-bg-logo_0caab726.png"
+  },
+  "siteUrl": "https://mdmotorsnashik.netlify.app"
+}

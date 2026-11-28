@@ -1,0 +1,300 @@
+{
+  "schemaVersion": "1.0",
+  "disclaimer": "All vehicles listed below are realistic sample listings created purely to demonstrate layout, filtering, individual vehicle pages, and structured feed readiness. Contact MD Motors directly for current live showroom stock.",
+  "vehicles": [
+    {
+      "id": "mdm-demo-swift-2020",
+      "slug": "maruti-swift-vxi-2020",
+      "isDemoSample": true,
+      "featured": true,
+      "brand": "Maruti Suzuki",
+      "model": "Swift",
+      "variant": "VXi 1.2L Petrol",
+      "title": "2020 Maruti Suzuki Swift VXi",
+      "bodyType": "Hatchback",
+      "year": 2020,
+      "fuelType": "Petrol",
+      "transmission": "Manual",
+      "kilometres": 34200,
+      "ownership": "1st Owner",
+      "priceINR": 595000,
+      "priceDisplay": "₹5.95 Lakh",
+      "availabilityStatus": "Sample Listing (Demo)",
+      "feedAvailability": "in_stock",
+      "condition": "used",
+      "color": "Pearl Arctic White",
+      "registration": "MH-15 (Nashik)",
+      "insurance": "Comprehensive Valid",
+      "description": "Sample demonstration vehicle showcasing how a well-maintained single-owner Pearl Arctic White hatchback is presented at MD Motors. Features smooth 1.2L K-Series petrol engine response, clean cabin upholstery, and verified city driving history.",
+      "highlights": [
+        "1.2L K-Series DualJet Petrol Engine",
+        "5-Speed Manual Transmission",
+        "Dual Airbags & ABS with EBD",
+        "Factory Audio System with Steering Controls",
+        "Verified Service Record Format (Sample)"
+      ],
+      "images": [
+        {
+          "src": "/src/assets/images/car_swift_hatchback_1795694212298.jpg",
+          "alt": "2020 Maruti Suzuki Swift VXi Pearl White hatchback front three-quarter showroom view at MD Motors Nashik",
+          "caption": "Exterior Front Three-Quarter"
+        },
+        {
+          "src": "/src/assets/images/showroom_cabin_interior_1795694216960.jpg",
+          "alt": "Clean pre-owned right-hand drive interior cockpit demonstration photo at MD Motors",
+          "caption": "Showroom Cabin View (Representative)"
+        },
+        {
+          "src": "/src/assets/images/showroom_inspection_clean_1795694237087.jpg",
+          "alt": "Multi-point dealership inspection bay at MD Motors Nashik",
+          "caption": "Multi-Point Inspection Process"
+        }
+      ]
+    },
+    {
+      "id": "mdm-demo-creta-2022",
+      "slug": "hyundai-creta-sx-2022",
+      "isDemoSample": true,
+      "featured": true,
+      "brand": "Hyundai",
+      "model": "Creta",
+      "variant": "SX 1.5L CRDi Diesel",
+      "title": "2022 Hyundai Creta SX Diesel",
+      "bodyType": "SUV",
+      "year": 2022,
+      "fuelType": "Diesel",
+      "transmission": "Automatic",
+      "kilometres": 28400,
+      "ownership": "1st Owner",
+      "priceINR": 1475000,
+      "priceDisplay": "₹14.75 Lakh",
+      "availabilityStatus": "Sample Listing (Demo)",
+      "feedAvailability": "in_stock",
+      "condition": "used",
+      "color": "Phantom Black",
+      "registration": "MH-15 (Nashik)",
+      "insurance": "Zero Depreciation Valid",
+      "description": "Sample demonstration listing for a feature-rich Phantom Black Hyundai Creta SX Automatic. Ideal for showcasing mid-size SUV specifications, panoramic sunroof highlights, and highway-capable diesel torque in Nashik's pre-owned SUV segment.",
+      "highlights": [
+        "1.5L U2 CRDi Diesel with 6-Speed Automatic",
+        "Panoramic Sunroof & LED Trio-Beam Headlamps",
+        "10.25-inch Touchscreen with Smartphone Connectivity",
+        "17-inch Diamond-Cut Alloy Wheels",
+        "6 Airbags & Electronic Stability Control"
+      ],
+      "images": [
+        {
+          "src": "/src/assets/images/car_creta_suv_1795694213546.jpg",
+          "alt": "2022 Hyundai Creta SX Phantom Black SUV front three-quarter view at MD Motors Nashik",
+          "caption": "Exterior Front Three-Quarter"
+        },
+        {
+          "src": "/src/assets/images/showroom_cabin_interior_1795694216960.jpg",
+          "alt": "Modern SUV interior dashboard and leather seating demonstration photo",
+          "caption": "Showroom Cabin View (Representative)"
+        },
+        {
+          "src": "/src/assets/images/showroom_inspection_clean_1795694237087.jpg",
+          "alt": "Vehicle diagnostic inspection at MD Motors Nashik",
+          "caption": "Quality Inspection Bay"
+        }
+      ]
+    },
+    {
+      "id": "mdm-demo-city-2021",
+      "slug": "honda-city-zx-cvt-2021",
+      "isDemoSample": true,
+      "featured": true,
+      "brand": "Honda",
+      "model": "City",
+      "variant": "ZX i-VTEC CVT",
+      "title": "2021 Honda City ZX CVT",
+      "bodyType": "Sedan",
+      "year": 2021,
+      "fuelType": "Petrol",
+      "transmission": "Automatic",
+      "kilometres": 31800,
+      "ownership": "1st Owner",
+      "priceINR": 1140000,
+      "priceDisplay": "₹11.40 Lakh",
+      "availabilityStatus": "Sample Listing (Demo)",
+      "feedAvailability": "in_stock",
+      "condition": "used",
+      "color": "Lunar Silver Metallic",
+      "registration": "MH-15 (Nashik)",
+      "insurance": "Comprehensive Valid",
+      "description": "Sample demonstration listing representing an executive 5th-generation Honda City ZX CVT sedan. Built to demonstrate clean sedan presentation, paddle-shifter CVT specifications, and rear-seat comfort metrics for Nashik buyers.",
+      "highlights": [
+        "1.5L i-VTEC DOHC Petrol with 7-Speed Paddle Shift CVT",
+        "Full LED Headlamps & Z-Shaped Tail Lamps",
+        "LaneWatch Blind-Spot Camera & 6 Airbags",
+        "Electric Sunroof & Leather Upholstery",
+        "Rear AC Vents & Cruise Control"
+      ],
+      "images": [
+        {
+          "src": "/src/assets/images/car_city_sedan_1795694213686.jpg",
+          "alt": "2021 Honda City ZX Metallic Silver executive sedan in showroom gallery at MD Motors Nashik",
+          "caption": "Exterior Front Three-Quarter"
+        },
+        {
+          "src": "/src/assets/images/showroom_cabin_interior_1795694216960.jpg",
+          "alt": "Executive sedan interior cabin and infotainment demonstration photo",
+          "caption": "Showroom Cabin View (Representative)"
+        },
+        {
+          "src": "/src/assets/images/showroom_inspection_clean_1795694237087.jpg",
+          "alt": "Dealership inspection checklist verification bay",
+          "caption": "Quality Inspection Bay"
+        }
+      ]
+    },
+    {
+      "id": "mdm-demo-xuv700-2023",
+      "slug": "mahindra-xuv700-ax7-2023",
+      "isDemoSample": true,
+      "featured": false,
+      "brand": "Mahindra",
+      "model": "XUV700",
+      "variant": "AX7 7-Seater AWD",
+      "title": "2023 Mahindra XUV700 AX7",
+      "bodyType": "SUV",
+      "year": 2023,
+      "fuelType": "Diesel",
+      "transmission": "Automatic",
+      "kilometres": 19500,
+      "ownership": "1st Owner",
+      "priceINR": 2190000,
+      "priceDisplay": "₹21.90 Lakh",
+      "availabilityStatus": "Sample Listing (Demo)",
+      "feedAvailability": "in_stock",
+      "condition": "used",
+      "color": "Midnight Black Sapphire",
+      "registration": "MH-12 (Pune)",
+      "insurance": "Comprehensive Valid",
+      "description": "Sample demonstration listing of a flagship 7-seater Mahindra XUV700 AX7. Showcases large family SUV specifications, ADAS safety suite, dual HD screens, and low-mileage pre-owned inventory layout.",
+      "highlights": [
+        "2.2L mHawk Turbo Diesel 185 PS Automatic",
+        "Dual 10.25-inch Integrated Infotainment & Cluster",
+        "Advanced Driver Assistance Systems (ADAS)",
+        "Skyroof Panoramic Glass Roof",
+        "7-Seater Family Configuration"
+      ],
+      "images": [
+        {
+          "src": "/src/assets/images/car_xuv700_suv_1795694214392.jpg",
+          "alt": "2023 Mahindra XUV700 AX7 Midnight Blue SUV showroom presentation at MD Motors Nashik",
+          "caption": "Exterior Front Three-Quarter"
+        },
+        {
+          "src": "/src/assets/images/showroom_cabin_interior_1795694216960.jpg",
+          "alt": "Flagship SUV leather cabin demonstration view",
+          "caption": "Showroom Cabin View (Representative)"
+        },
+        {
+          "src": "/src/assets/images/showroom_inspection_clean_1795694237087.jpg",
+          "alt": "Showroom diagnostic inspection bay at MD Motors Nashik",
+          "caption": "Quality Inspection Bay"
+        }
+      ]
+    },
+    {
+      "id": "mdm-demo-innova-2019",
+      "slug": "toyota-innova-crysta-zx-2019",
+      "isDemoSample": true,
+      "featured": false,
+      "brand": "Toyota",
+      "model": "Innova Crysta",
+      "variant": "2.4 ZX 7-Seater",
+      "title": "2019 Toyota Innova Crysta ZX",
+      "bodyType": "MPV",
+      "year": 2019,
+      "fuelType": "Diesel",
+      "transmission": "Manual",
+      "kilometres": 58600,
+      "ownership": "1st Owner",
+      "priceINR": 1765000,
+      "priceDisplay": "₹17.65 Lakh",
+      "availabilityStatus": "Sample Listing (Demo)",
+      "feedAvailability": "in_stock",
+      "condition": "used",
+      "color": "Avant-Garde Bronze",
+      "registration": "MH-15 (Nashik)",
+      "insurance": "Comprehensive Valid",
+      "description": "Sample demonstration vehicle highlighting an executive 7-seater Toyota Innova Crysta 2.4 ZX MPV. Demonstrates long-distance highway tourer presentation, captain seat comfort specs, and multi-owner/single-owner badge clarity.",
+      "highlights": [
+        "2.4L GD Diesel Engine with 5-Speed Manual",
+        "2nd Row Captain Seats with Leather Upholstery",
+        "7 Airbags, VSC & Hill-Start Assist",
+        "Automatic Climate Control with Rear Blower",
+        "17-inch Alloy Wheels & Ambient Cabin Lighting"
+      ],
+      "images": [
+        {
+          "src": "/src/assets/images/car_innova_mpv_1795694214363.jpg",
+          "alt": "2019 Toyota Innova Crysta ZX Champagne Silver MPV front three-quarter view at MD Motors Nashik",
+          "caption": "Exterior Front Three-Quarter"
+        },
+        {
+          "src": "/src/assets/images/showroom_cabin_interior_1795694216960.jpg",
+          "alt": "Premium touring MPV cabin demonstration photo",
+          "caption": "Showroom Cabin View (Representative)"
+        },
+        {
+          "src": "/src/assets/images/showroom_inspection_clean_1795694237087.jpg",
+          "alt": "Pre-owned vehicle technical inspection at MD Motors Nashik",
+          "caption": "Quality Inspection Bay"
+        }
+      ]
+    },
+    {
+      "id": "mdm-demo-bmw-320d-2021",
+      "slug": "bmw-320d-luxury-line-2021",
+      "isDemoSample": true,
+      "featured": false,
+      "brand": "BMW",
+      "model": "3 Series",
+      "variant": "320d Luxury Line",
+      "title": "2021 BMW 320d Luxury Line",
+      "bodyType": "Luxury Sedan",
+      "year": 2021,
+      "fuelType": "Diesel",
+      "transmission": "Automatic",
+      "kilometres": 26900,
+      "ownership": "1st Owner",
+      "priceINR": 3650000,
+      "priceDisplay": "₹36.50 Lakh",
+      "availabilityStatus": "Sample Listing (Demo)",
+      "feedAvailability": "in_stock",
+      "condition": "used",
+      "color": "Mineral Grey Metallic",
+      "registration": "MH-14 (Pimpri-Chinchwad)",
+      "insurance": "Comprehensive Valid",
+      "description": "Sample demonstration listing representing MD Motors' luxury pre-owned segment. Showcases a Mineral Grey BMW 320d Luxury Line with TwinPower Turbo diesel performance, Steptronic transmission, and premium showroom photography.",
+      "highlights": [
+        "2.0L TwinPower Turbo Diesel · 8-Speed Steptronic",
+        "BMW Live Cockpit Professional Digital Display",
+        "Electric Glass Sunroof & Ambient Interior Lighting",
+        "3-Zone Automatic Climate Control",
+        "Parking Assistant with Rear View Camera"
+      ],
+      "images": [
+        {
+          "src": "/src/assets/images/car_bmw_luxury_1795694215826.jpg",
+          "alt": "2021 BMW 320d Luxury Line Mineral Grey sedan on dark showroom floor at MD Motors Nashik",
+          "caption": "Exterior Front Three-Quarter"
+        },
+        {
+          "src": "/src/assets/images/showroom_cabin_interior_1795694216960.jpg",
+          "alt": "Luxury sedan cockpit and leather interior demonstration photo",
+          "caption": "Showroom Cabin View (Representative)"
+        },
+        {
+          "src": "/src/assets/images/showroom_inspection_clean_1795694237087.jpg",
+          "alt": "Luxury pre-owned vehicle diagnostic bay at MD Motors Nashik",
+          "caption": "Quality Inspection Bay"
+        }
+      ]
+    }
+  ]
+}
