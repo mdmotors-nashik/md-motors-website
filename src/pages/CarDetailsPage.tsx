@@ -292,7 +292,7 @@ export default function CarDetailsPage() {
               <div className="pt-4 border-t border-zinc-200 flex items-baseline justify-between gap-4">
                 <div>
                   <span className="text-xs text-zinc-500 block">
-                    {vehicle.isDemoSample ? 'Sample Asking Price' : 'Asking Price (Slightly Negotiable)'}
+                    {vehicle.isDemoSample ? 'Sample Asking Price' : 'Asking Price'}
                   </span>
                   <span className="text-3xl font-bold text-zinc-950 font-display tabular-nums">
                     {vehicle.priceDisplay}

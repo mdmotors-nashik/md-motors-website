@@ -121,6 +121,66 @@
           "caption": "Dashboard & Controls"
         }
       ]
+    },
+    {
+      "id": "mdm-kia-seltos-htxp-2019",
+      "slug": "kia-seltos-htx-plus-2019",
+      "isDemoSample": false,
+      "featured": true,
+      "brand": "Kia",
+      "model": "Seltos HTX Plus (Top-End)",
+      "variant": "1.5L CRDi VGT Diesel · 1493 cc (113.4 bhp)",
+      "title": "2019 Kia Seltos HTX Plus 1.5 Diesel",
+      "bodyType": "SUV",
+      "year": 2019,
+      "fuelType": "Diesel",
+      "transmission": "6-Speed Manual",
+      "kilometres": 51000,
+      "ownership": "1st Owner",
+      "priceINR": 1190000,
+      "priceDisplay": "₹11,90,000",
+      "availabilityStatus": "Available",
+      "feedAvailability": "in_stock",
+      "condition": "used",
+      "color": "Glacier White Pearl & Aurora Black Dual Tone",
+      "registration": "MD Motors, Nashik (MH-46)",
+      "insurance": "Nil (Expired / To be renewed)",
+      "description": "Available at MD Motors, Nashik: 2019 Kia Seltos HTX Plus (Top-End) 1.5 Diesel powered by the 1493 cc 1.5L CRDi VGT Diesel engine (113.4 bhp) with 6-Speed Manual transmission. 1st Owner vehicle with 51,000 km driven (timely maintained showroom service history), Brand New Replaced Tyres & New Battery, Electric Sunroof, Ventilated & Auto Power Seats, and mechanically in excellent condition. Price ₹11,90,000.",
+      "highlights": [
+        "1st Owner · Verified 51,000 km with Complete Showroom Service History",
+        "HTX+ Top-End Fully Loaded Variant · 1493 cc CRDi Diesel (113.4 bhp)",
+        "Electric Sunroof, Ventilated & Auto Power Seats",
+        "Push Button Start/Stop, Automatic Projector Headlamps & Climatic Control AC",
+        "Touchscreen Infotainment, Steering Mounted Controls & Auto Folding ORVMs",
+        "Brand New Replaced Tyres, New Battery, Parking Sensors & Reverse Camera"
+      ],
+      "images": [
+        {
+          "src": "/assets/aistudio/seltos-2019-front_b56324f9.jpg",
+          "alt": "2019 Kia Seltos HTX Plus 1.5 Diesel front view at MD Motors Nashik",
+          "caption": "Front View"
+        },
+        {
+          "src": "/assets/aistudio/seltos-2019-side_a29635ac.jpg",
+          "alt": "2019 Kia Seltos HTX Plus 1.5 Diesel side three-quarter view",
+          "caption": "Side Profile"
+        },
+        {
+          "src": "/assets/aistudio/seltos-2019-rear_f162c40e.jpg",
+          "alt": "2019 Kia Seltos HTX Plus 1.5 Diesel rear three-quarter exterior view",
+          "caption": "Rear View"
+        },
+        {
+          "src": "/assets/aistudio/seltos-2019-interior_794585fd.jpg",
+          "alt": "2019 Kia Seltos HTX Plus ventilated seats and cabin interior",
+          "caption": "Interior & Cabin"
+        },
+        {
+          "src": "/assets/aistudio/seltos-2019-dashboard_864de995.jpg",
+          "alt": "2019 Kia Seltos HTX Plus electric sunroof, touchscreen infotainment, and climate control dashboard",
+          "caption": "Sunroof & Dashboard"
+        }
+      ]
     }
   ]
 }
