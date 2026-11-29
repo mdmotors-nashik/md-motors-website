@@ -61,6 +61,66 @@
           "caption": "Dashboard & Cabin"
         }
       ]
+    },
+    {
+      "id": "mdm-ms-brezza-zdi-plus-2016",
+      "slug": "maruti-suzuki-brezza-zdi-plus-2016",
+      "isDemoSample": false,
+      "featured": true,
+      "brand": "Maruti Suzuki",
+      "model": "Vitara Brezza ZDi+ Dual Tone",
+      "variant": "ZDi+ Dual Tone · Push Button Start",
+      "title": "2016 Maruti Suzuki Vitara Brezza ZDi+ Dual Tone",
+      "bodyType": "SUV",
+      "year": 2016,
+      "fuelType": "Diesel",
+      "transmission": "Manual",
+      "kilometres": 91000,
+      "ownership": "1st Owner",
+      "priceINR": 675000,
+      "priceDisplay": "₹6,75,000",
+      "availabilityStatus": "Available",
+      "feedAvailability": "in_stock",
+      "condition": "used",
+      "color": "Blazing Red & Midnight Black Dual Tone",
+      "registration": "MH15 (Nashik Registered) · MD Motors, Nashik",
+      "insurance": "Full Insurance",
+      "description": "Available at MD Motors, Nashik: 2016 Maruti Suzuki Vitara Brezza ZDi+ Dual Tone (Push Button Start) Diesel Manual. MH15 Nashik registered, Single Owner (1st Owner), 91,000 km driven, equipped with Brand New Tyres, Full Insurance, touchscreen infotainment, reverse camera, projector headlamps, and alloy wheels. Asking price ₹6,75,000 (Slightly Negotiable).",
+      "highlights": [
+        "MH15 Nashik Registration · Single Owner",
+        "ZDi+ Top-End Dual Tone Variant (Push Button Start/Stop)",
+        "Brand New Tyres & Full Insurance",
+        "Touchscreen Infotainment & Reverse Camera",
+        "Projector Headlamps & Alloy Wheels",
+        "91,000 km · Diesel Manual"
+      ],
+      "images": [
+        {
+          "src": "/assets/aistudio/brezza-2016-front_1b8c3c87.jpg",
+          "alt": "2016 Maruti Suzuki Vitara Brezza ZDi+ Dual Tone front view at MD Motors Nashik",
+          "caption": "Front View"
+        },
+        {
+          "src": "/assets/aistudio/brezza-2016-side_b4f2981f.jpg",
+          "alt": "2016 Maruti Suzuki Vitara Brezza ZDi+ Dual Tone side three-quarter view",
+          "caption": "Side Profile"
+        },
+        {
+          "src": "/assets/aistudio/brezza-2016-rear_53719f9b.jpg",
+          "alt": "2016 Maruti Suzuki Vitara Brezza ZDi+ Dual Tone rear three-quarter view with MH15 registration",
+          "caption": "Rear View"
+        },
+        {
+          "src": "/assets/aistudio/brezza-2016-interior_b0396562.jpg",
+          "alt": "2016 Maruti Suzuki Vitara Brezza ZDi+ interior seats and door trim",
+          "caption": "Interior & Seating"
+        },
+        {
+          "src": "/assets/aistudio/brezza-2016-dashboard_387b9976.jpg",
+          "alt": "2016 Maruti Suzuki Vitara Brezza ZDi+ dashboard, touchscreen infotainment, and steering controls",
+          "caption": "Dashboard & Controls"
+        }
+      ]
     }
   ]
 }
