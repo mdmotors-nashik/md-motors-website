@@ -69,7 +69,7 @@ export default function AboutPage() {
                 to="/inventory"
                 className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#1B86C9] hover:bg-[#126AA2] rounded-md transition-colors"
               >
-                <span>Explore Sample Cars</span>
+                <span>Explore Available Cars</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
               <a

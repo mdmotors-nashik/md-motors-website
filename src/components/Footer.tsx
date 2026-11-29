@@ -38,7 +38,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link to="/inventory" className="text-zinc-400 hover:text-[#38BDF8] transition-colors">
-                  Available Cars (Sample Demo)
+                  Available Cars
                 </Link>
               </li>
               <li>
@@ -107,7 +107,7 @@ export default function Footer() {
             © {new Date().getFullYear()} {business.fullTitle}. All rights reserved.
           </p>
           <p>
-            Sample vehicles displayed on this website are demonstration listings only. Confirm live showroom stock directly at {business.contact.phoneDisplay}.
+            Vehicles are subject to prior sale. Confirm current showroom availability directly at {business.contact.phoneDisplay}.
           </p>
         </div>
       </div>

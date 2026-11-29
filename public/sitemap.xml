@@ -21,36 +21,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mdmotors.aclclouds.online/cars/maruti-swift-vxi-2020/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mdmotors.aclclouds.online/cars/hyundai-creta-sx-2022/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mdmotors.aclclouds.online/cars/honda-city-zx-cvt-2021/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mdmotors.aclclouds.online/cars/mahindra-xuv700-ax7-2023/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mdmotors.aclclouds.online/cars/toyota-innova-crysta-zx-2019/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mdmotors.aclclouds.online/cars/bmw-320d-luxury-line-2021/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://mdmotors.aclclouds.online/cars/volkswagen-polo-highline-2013/</loc>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>

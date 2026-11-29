@@ -91,7 +91,7 @@ export default function InventoryPage() {
     <>
       <SeoHead
         title="Available Pre-Owned Cars in Nashik | MD Motors Inventory"
-        description="Browse MD Motors sample pre-owned car inventory in Nashik. Filter by brand, price, manufacturing year, fuel type, transmission, and body type."
+        description="Browse MD Motors verified pre-owned car inventory in Nashik. Filter by brand, price, manufacturing year, fuel type, transmission, and body type."
         canonicalPath="/inventory"
       />
 
@@ -100,7 +100,7 @@ export default function InventoryPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="space-y-2.5 max-w-2xl">
             <p className="text-sm font-semibold text-[#38BDF8]">
-              Showroom Inventory Showcase
+              Live Showroom Inventory
             </p>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">
               Available Cars
@@ -123,20 +123,21 @@ export default function InventoryPage() {
 
       <section className="py-10 lg:py-14 bg-[#F8FAFC] min-h-[65vh]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          {/* Inventory Status Notice */}
-          <div
-            role="note"
-            className="bg-white border border-zinc-200 rounded-lg px-4 sm:px-5 py-3.5 text-xs sm:text-sm text-zinc-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-          >
-            <p>
-              <strong className="font-semibold text-zinc-950">Inventory Note:</strong>{' '}
-              Vehicles marked <span className="font-semibold text-emerald-700">Available</span> are live showroom stock; entries tagged{' '}
-              <span className="font-semibold text-[#126AA2]">Sample Listing (Demo)</span> are demonstration examples only.
-            </p>
-            <span className="text-xs font-mono text-zinc-500 whitespace-nowrap shrink-0">
-              {business.contact.phoneDisplay}
-            </span>
-          </div>
+          {inventory.vehicles.some((v) => v.isDemoSample) && (
+            <div
+              role="note"
+              className="bg-white border border-zinc-200 rounded-lg px-4 sm:px-5 py-3.5 text-xs sm:text-sm text-zinc-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+            >
+              <p>
+                <strong className="font-semibold text-zinc-950">Inventory Note:</strong>{' '}
+                Vehicles marked <span className="font-semibold text-emerald-700">Available</span> are live showroom stock; entries tagged{' '}
+                <span className="font-semibold text-[#126AA2]">Sample Listing (Demo)</span> are demonstration examples only.
+              </p>
+              <span className="text-xs font-mono text-zinc-500 whitespace-nowrap shrink-0">
+                {business.contact.phoneDisplay}
+              </span>
+            </div>
+          )}
 
           {/* Interactive Filters Panel */}
           <div className="bg-white border border-zinc-200 rounded-lg p-5 space-y-4">

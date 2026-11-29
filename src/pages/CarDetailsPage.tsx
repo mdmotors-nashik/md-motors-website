@@ -406,24 +406,26 @@ export default function CarDetailsPage() {
       </section>
 
       {/* Related Vehicles */}
-      <section className="py-14 bg-[#F8FAFC] border-t border-zinc-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-4 mb-8">
-            <h2 className="text-2xl font-bold text-zinc-950">More Vehicles</h2>
-            <Link
-              to="/inventory"
-              className="text-sm font-semibold text-[#126AA2] hover:underline"
-            >
-              View Full Inventory
-            </Link>
+      {relatedVehicles.length > 0 && (
+        <section className="py-14 bg-[#F8FAFC] border-t border-zinc-200">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex items-center justify-between gap-4 mb-8">
+              <h2 className="text-2xl font-bold text-zinc-950">More Vehicles</h2>
+              <Link
+                to="/inventory"
+                className="text-sm font-semibold text-[#126AA2] hover:underline"
+              >
+                View Full Inventory
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+              {relatedVehicles.map((rel) => (
+                <VehicleCard key={rel.id} vehicle={rel} />
+              ))}
+            </div>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-            {relatedVehicles.map((rel) => (
-              <VehicleCard key={rel.id} vehicle={rel} />
-            ))}
-          </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Image Lightbox Modal */}
       {lightboxOpen && activeImage && (

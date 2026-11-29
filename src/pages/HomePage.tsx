@@ -158,17 +158,17 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. Featured Sample Cars Section */}
+      {/* 2. Featured Showroom Stock Section */}
       <section className="py-16 lg:py-24 bg-[#F8FAFC]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
             <div className="max-w-2xl space-y-2">
-              <p className="text-sm font-semibold text-[#126AA2]">Featured Showroom Showcase</p>
+              <p className="text-sm font-semibold text-[#126AA2]">Featured Showroom Stock</p>
               <h2 className="text-3xl sm:text-4xl font-bold text-zinc-950 tracking-tight">
-                Sample Pre-Owned Vehicles
+                Available Pre-Owned Vehicles
               </h2>
               <p className="text-base text-zinc-600">
-                Explore representative hatchbacks, SUVs, and sedans illustrating how MD Motors presents verified specifications and transparent pricing.
+                Quality-inspected vehicles currently available at our Nandur Naka showroom in Nashik with verified service history and transparent pricing.
               </p>
             </div>
 
@@ -181,24 +181,25 @@ export default function HomePage() {
             </Link>
           </div>
 
-          {/* Demo Sample Disclosure */}
-          <div
-            role="note"
-            className="mb-8 px-4 py-3 bg-white border border-zinc-200 rounded-md flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm text-zinc-700"
-          >
-            <div>
-              <strong className="font-semibold text-zinc-950">Sample Demo Listings:</strong>{' '}
-              {inventory.disclaimer}
-            </div>
-            <a
-              href={getWhatsAppUrl('Hello MD Motors, please share your current live car stock in Nashik.')}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-[#126AA2] hover:underline whitespace-nowrap shrink-0"
+          {featuredVehicles.some((v) => v.isDemoSample) && (
+            <div
+              role="note"
+              className="mb-8 px-4 py-3 bg-white border border-zinc-200 rounded-md flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm text-zinc-700"
             >
-              Request Live Stock
-            </a>
-          </div>
+              <div>
+                <strong className="font-semibold text-zinc-950">Sample Demo Listings:</strong>{' '}
+                {inventory.disclaimer}
+              </div>
+              <a
+                href={getWhatsAppUrl('Hello MD Motors, please share your current live car stock in Nashik.')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[#126AA2] hover:underline whitespace-nowrap shrink-0"
+              >
+                Request Live Stock
+              </a>
+            </div>
+          )}
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
             {featuredVehicles.map((vehicle) => (
