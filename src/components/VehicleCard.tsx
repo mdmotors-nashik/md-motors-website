@@ -7,7 +7,6 @@ import {
   getVehiclePublicPath,
   getVehicleWhatsAppUrl,
 } from '../utils/links';
-import { formatVehicleAlt } from '../utils/seoBuilder';
 
 interface VehicleCardProps {
   vehicle: Vehicle;
@@ -28,7 +27,7 @@ export default function VehicleCard({ vehicle }: VehicleCardProps) {
         {!imgError && primaryImage ? (
           <img
             src={primaryImage.src}
-            alt={formatVehicleAlt(vehicle, primaryImage.caption)}
+            alt={primaryImage.alt || `${vehicle.year} ${vehicle.brand} ${vehicle.model} ${primaryImage.caption} for sale at MD Motors Nashik`}
             loading="lazy"
             referrerPolicy="no-referrer"
             onError={() => setImgError(true)}

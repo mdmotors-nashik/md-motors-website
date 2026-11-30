@@ -1,6 +1,6 @@
 import businessData from '../data/business.json';
 import inventoryData from '../data/inventory.json';
-import faqData from '../data/faq.json';
+import faqData from '../data/faqs.json';
 import guidesData from '../data/guides.json';
 import { Vehicle } from '../types/vehicle';
 import { BuyingGuide, FaqItem } from '../types/seo';

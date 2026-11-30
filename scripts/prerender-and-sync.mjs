@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { buildLlmsTxtContent } from './lib/llms.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -122,67 +123,8 @@ ${xmlEntries}
   fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), xml, 'utf8');
 }
 
-function syncLlmsTxt(business, inventory, guides, faq, siteUrl) {
-  const activeCars = inventory.vehicles.filter((v) => v.feedAvailability !== 'out_of_stock');
-
-  const carLines = activeCars
-    .map((v) => {
-      const km = `${Number(v.kilometres).toLocaleString('en-IN')} km`;
-      return `### ${v.year} ${v.brand} ${v.model} (${v.variant})
-- URL: ${siteUrl}/cars/${v.slug}/
-- Price: ${v.priceDisplay} (₹${Number(v.priceINR).toLocaleString('en-IN')})
-- Specs: ${v.fuelType} | ${v.transmission} | ${km} | ${v.ownership}
-- Registration & Insurance: ${v.registration} | ${v.insurance}
-- Summary: ${v.description}`;
-    })
-    .join('\n\n');
-
-  const guideLines = guides.guides
-    .map(
-      (g) => `- [${g.title}](${siteUrl}/guides/${g.slug}): ${g.excerpt}`
-    )
-    .join('\n');
-
-  const faqHighlights = faq.faqs
-    .slice(0, 5)
-    .map((f) => `- **${f.question}** ${f.answer}`)
-    .join('\n');
-
-  const llms = `# ${business.fullTitle}
-
-> ${business.description}
-
-## Showroom & Contact Details (NAP)
-- Business Name: ${business.fullTitle}
-- Address: ${business.address.formatted}
-- Phone & WhatsApp: ${business.contact.phoneDisplay} (https://wa.me/${business.contact.whatsappNumber})
-- Website: ${siteUrl}/
-- Experience: ${business.experienceYears} years serving Nashik and North Maharashtra
-- Services: Quality-inspected pre-owned hatchbacks, sedans, SUVs, and luxury cars; verified service history checks; Maharashtra RTO & MH15 Nashik RC transfer assistance; used car finance / loan EMI guidance; car exchange / trade-in evaluation.
-
-## Key Website Pages
-- [Home](${siteUrl}/): Certified second hand cars & best used car showroom in Nashik
-- [Live Used Car Inventory](${siteUrl}/inventory): Second hand cars for sale in Nashik with filters
-- [About MD Motors](${siteUrl}/about): Dealer background, inspection process, RC transfer & EMI help
-- [Contact & Map](${siteUrl}/contact): Showroom address at Nandur Naka, directions, test drive booking
-- [Buyer FAQs](${siteUrl}/faq): Answers on used car buying, MH15 RC transfer, finance & inspection
-- [Nashik Buying Guides](${siteUrl}/guides): Local guides on RTO transfer and model comparisons
-
-## Available Showroom Stock (${activeCars.length} Vehicles)
-
-${carLines}
-
-## Nashik Car Buying Guides
-${guideLines}
-
-## Common Buyer Questions
-${faqHighlights}
-
-## Machine-Readable Feeds
-- Product Catalog CSV (ChatGPT Business Hub format): ${siteUrl}/products.csv
-- XML Sitemap: ${siteUrl}/sitemap.xml
-`;
-
+function syncLlmsTxt(business, inventory, guides, faqsData, siteUrl) {
+  const llms = buildLlmsTxtContent(business, inventory, guides, faqsData, siteUrl);
   fs.writeFileSync(path.join(PUBLIC_DIR, 'llms.txt'), llms, 'utf8');
   fs.writeFileSync(path.join(DIST_DIR, 'llms.txt'), llms, 'utf8');
 }
@@ -263,14 +205,14 @@ async function main() {
   const business = readJson('src/data/business.json');
   const inventory = readJson('src/data/inventory.json');
   const guides = readJson('src/data/guides.json');
-  const faq = readJson('src/data/faq.json');
+  const faqsData = readJson('src/data/faqs.json');
 
   const siteUrl = business.siteUrl.replace(/\/+$/, '');
 
   // 1. Sync public & dist crawler files from live JSON data
   syncProductsCsv(inventory, siteUrl);
   syncSitemapXml(inventory, guides, siteUrl);
-  syncLlmsTxt(business, inventory, guides, faq, siteUrl);
+  syncLlmsTxt(business, inventory, guides, faqsData, siteUrl);
 
   // 2. Load compiled SSR bundle and base dist/index.html template
   const templateHtml = fs.readFileSync(path.join(DIST_DIR, 'index.html'), 'utf8');

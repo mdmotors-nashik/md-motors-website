@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, MessageCircle, Phone } from 'lucide-react';
 import SeoHead from '../components/SeoHead';
-import faqData from '../data/faq.json';
+import faqData from '../data/faqs.json';
 import { FaqItem } from '../types/seo';
 import { getRouteSeoMeta } from '../utils/seo';
 import { business, getPhoneHref, getWhatsAppUrl } from '../utils/links';

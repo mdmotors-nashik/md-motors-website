@@ -3,6 +3,7 @@ export interface FaqItem {
   category: string;
   question: string;
   answer: string;
+  createdAt?: string;
 }
 
 export interface GuideTable {

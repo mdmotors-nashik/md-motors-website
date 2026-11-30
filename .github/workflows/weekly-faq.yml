@@ -1,0 +1,41 @@
+name: Weekly Nashik Car Buyer FAQ
+
+on:
+  schedule:
+    # Every Monday at 9:00 AM IST (03:30 UTC)
+    - cron: "30 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate-weekly-faq:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Generate new Nashik car buyer FAQ
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/generate-weekly-faq.mjs
+
+      - name: Commit and push updated FAQs and llms.txt
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/faqs.json public/llms.txt
+          if git diff --cached --quiet; then
+            echo "No FAQ changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(seo): add weekly Nashik car buyer FAQ"
+          git push origin HEAD:main
