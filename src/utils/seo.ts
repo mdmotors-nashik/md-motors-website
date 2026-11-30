@@ -227,7 +227,7 @@ export function getRouteSeoMeta(pathname: string, originOverride?: string): Rout
     if (guide) {
       const guideUrl = makeUrl(`/guides/${guide.slug}`);
       return {
-        title: guide.metaTitle,
+        title: guide.metaTitle || `${guide.title} | MD Motors Nashik`,
         description: guide.metaDescription,
         canonicalUrl: guideUrl,
         ogType: 'article',

@@ -26,13 +26,14 @@ export interface GuideFaq {
 export interface BuyingGuide {
   slug: string;
   title: string;
-  metaTitle: string;
+  metaTitle?: string;
   metaDescription: string;
   category: string;
   publishedDate: string;
   readTime: string;
   excerpt: string;
-  atAGlance: string[];
+  atAGlanceSummary?: string[];
+  atAGlance?: string[];
   sections: GuideSection[];
   relatedCarSlugs: string[];
   faqs: GuideFaq[];

@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { buildLlmsTxtContent } from './lib/llms.mjs';
+import { buildSitemapXmlContent } from './lib/sitemap.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -79,46 +80,7 @@ function syncProductsCsv(inventory, siteUrl) {
 }
 
 function syncSitemapXml(inventory, guides, siteUrl) {
-  const staticUrls = [
-    { loc: `${siteUrl}/`, changefreq: 'weekly', priority: '1.0' },
-    { loc: `${siteUrl}/inventory`, changefreq: 'daily', priority: '0.9' },
-    { loc: `${siteUrl}/about`, changefreq: 'monthly', priority: '0.7' },
-    { loc: `${siteUrl}/contact`, changefreq: 'monthly', priority: '0.8' },
-    { loc: `${siteUrl}/faq`, changefreq: 'weekly', priority: '0.8' },
-    { loc: `${siteUrl}/guides`, changefreq: 'weekly', priority: '0.8' },
-  ];
-
-  const guideUrls = guides.guides.map((g) => ({
-    loc: `${siteUrl}/guides/${g.slug}`,
-    changefreq: 'monthly',
-    priority: '0.8',
-  }));
-
-  const carUrls = inventory.vehicles
-    .filter((v) => v.feedAvailability !== 'out_of_stock')
-    .map((v) => ({
-      loc: `${siteUrl}/cars/${v.slug}/`,
-      changefreq: 'daily',
-      priority: '0.9',
-    }));
-
-  const allUrls = [...staticUrls, ...guideUrls, ...carUrls];
-  const xmlEntries = allUrls
-    .map(
-      (u) => `  <url>
-    <loc>${u.loc}</loc>
-    <changefreq>${u.changefreq}</changefreq>
-    <priority>${u.priority}</priority>
-  </url>`
-    )
-    .join('\n');
-
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${xmlEntries}
-</urlset>
-`;
-
+  const xml = buildSitemapXmlContent(inventory, guides, siteUrl);
   fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap.xml'), xml, 'utf8');
   fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), xml, 'utf8');
 }

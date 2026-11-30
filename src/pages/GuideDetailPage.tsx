@@ -45,6 +45,7 @@ export default function GuideDetailPage() {
 
   const canonicalPath = `/guides/${guide.slug}`;
   const seo = getRouteSeoMeta(canonicalPath);
+  const summaryPoints = guide.atAGlanceSummary ?? guide.atAGlance ?? [];
   const linkedVehicles = inventory.vehicles.filter((v) =>
     guide.relatedCarSlugs.includes(v.slug)
   );
@@ -121,7 +122,7 @@ export default function GuideDetailPage() {
               At-a-Glance Summary
             </h2>
             <ul className="space-y-2.5">
-              {guide.atAGlance.map((point) => (
+              {summaryPoints.map((point) => (
                 <li key={point} className="flex items-start gap-2.5 text-sm sm:text-base text-zinc-800">
                   <Check className="w-4 h-4 text-[#126AA2] shrink-0 mt-1" aria-hidden="true" />
                   <span>{point}</span>
