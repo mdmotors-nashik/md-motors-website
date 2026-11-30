@@ -13,8 +13,16 @@ const INVENTORY_PATH = path.join(ROOT_DIR, 'src/data/inventory.json');
 const GUIDES_PATH = path.join(ROOT_DIR, 'src/data/guides.json');
 const LLMS_PATH = path.join(ROOT_DIR, 'public/llms.txt');
 
-const GEMINI_ENDPOINT =
-  'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent';
+const GEMINI_MODELS = [
+  'gemini-3.5-flash-lite',
+  'gemini-3.1-flash-lite',
+  'gemini-3.6-flash',
+  'gemini-3.8-flash',
+];
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
 
 const TOPIC_POOL = [
   'MH15 Nashik RTO RC transfer, NOC, or Form 29/30/35 rules',
@@ -80,55 +88,82 @@ CRITICAL RULES:
 Existing questions (DO NOT REPEAT ANY OF THESE):
 ${existingListText}${attempt > 1 ? '\n\nNote: Previous attempt overlapped with an existing question—choose a completely distinct question topic.' : ''}`;
 
-  const response = await fetch(GEMINI_ENDPOINT, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'x-goog-api-key': apiKey,
-    },
-    body: JSON.stringify({
-      contents: [
-        {
-          role: 'user',
-          parts: [{ text: prompt }],
-        },
-      ],
-      generationConfig: {
-        responseMimeType: 'application/json',
-        responseSchema: {
-          type: 'OBJECT',
-          properties: {
-            category: { type: 'STRING' },
-            question: { type: 'STRING' },
-            answer: { type: 'STRING' },
-          },
-          required: ['category', 'question', 'answer'],
-        },
+  const payload = {
+    contents: [
+      {
+        role: 'user',
+        parts: [{ text: prompt }],
       },
-    }),
-  });
-
-  if (!response.ok) {
-    const errText = await response.text();
-    throw new Error(`Gemini API HTTP ${response.status}: ${errText}`);
-  }
-
-  const data = await response.json();
-  const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-  if (!rawText) {
-    throw new Error(`Unexpected Gemini API response structure: ${JSON.stringify(data)}`);
-  }
-
-  const parsed = JSON.parse(rawText);
-  if (!parsed?.question?.trim() || !parsed?.answer?.trim() || !parsed?.category?.trim()) {
-    throw new Error(`Incomplete FAQ JSON returned: ${rawText}`);
-  }
-
-  return {
-    category: parsed.category.trim(),
-    question: parsed.question.trim(),
-    answer: parsed.answer.trim(),
+    ],
+    generationConfig: {
+      responseMimeType: 'application/json',
+      responseSchema: {
+        type: 'OBJECT',
+        properties: {
+          category: { type: 'STRING' },
+          question: { type: 'STRING' },
+          answer: { type: 'STRING' },
+        },
+        required: ['category', 'question', 'answer'],
+      },
+    },
   };
+
+  let lastError = null;
+
+  for (let i = 0; i < GEMINI_MODELS.length; i += 1) {
+    const model = GEMINI_MODELS[i];
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(payload),
+    });
+
+    if (response.status === 503 || response.status === 429) {
+      const errText = await response.text();
+      lastError = new Error(`Model ${model} returned HTTP ${response.status}: ${errText}`);
+      console.warn(`Model ${model} returned HTTP ${response.status}.`);
+      if (i < GEMINI_MODELS.length - 1) {
+        console.warn('Waiting 3 seconds before falling back to the next model...');
+        await sleep(3000);
+      }
+      continue;
+    }
+
+    if (!response.ok) {
+      const errText = await response.text();
+      lastError = new Error(`Model ${model} HTTP ${response.status}: ${errText}`);
+      if (response.status === 404 || response.status >= 500) {
+        console.warn(`Model ${model} unavailable (HTTP ${response.status}). Trying next model...`);
+        continue;
+      }
+      throw lastError;
+    }
+
+    const data = await response.json();
+    const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+    if (!rawText) {
+      throw new Error(`Unexpected Gemini API response structure from ${model}: ${JSON.stringify(data)}`);
+    }
+
+    const parsed = JSON.parse(rawText);
+    if (!parsed?.question?.trim() || !parsed?.answer?.trim() || !parsed?.category?.trim()) {
+      throw new Error(`Incomplete FAQ JSON returned from ${model}: ${rawText}`);
+    }
+
+    console.log(`Generated FAQ using model: ${model}`);
+    return {
+      category: parsed.category.trim(),
+      question: parsed.question.trim(),
+      answer: parsed.answer.trim(),
+    };
+  }
+
+  throw lastError || new Error('All Gemini fallback models failed.');
 }
 
 async function main() {
