@@ -17,6 +17,7 @@ import {
   getPhoneHref,
   getWhatsAppUrl,
 } from '../utils/links';
+import { getRouteSeoMeta } from '../utils/seo';
 
 const HERO_IMAGE = '/src/assets/images/hero_md_motors_showroom_clean_1795694237803.jpg';
 const INSPECTION_IMAGE = '/src/assets/images/showroom_inspection_clean_1795694237087.jpg';
@@ -46,31 +47,16 @@ const pillars = [
 
 export default function HomePage() {
   const featuredVehicles = inventory.vehicles.filter((v) => v.featured).slice(0, 3);
-
-  const structuredData = {
-    '@context': 'https://schema.org',
-    '@type': ['AutoDealer', 'LocalBusiness'],
-    name: business.fullTitle,
-    description: business.description,
-    telephone: '+91-74982-65885',
-    url: business.siteUrl,
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: business.address.line1,
-      addressLocality: business.address.city,
-      addressRegion: business.address.state,
-      postalCode: business.address.postalCode,
-      addressCountry: 'IN',
-    },
-  };
+  const seo = getRouteSeoMeta('/');
 
   return (
     <>
       <SeoHead
-        title="MD Motors – The Best Used Car Mall in Nashik"
-        description="Find your perfect pre-owned car in Nashik at MD Motors. 10+ years of experience offering inspected hatchbacks, sedans, SUVs, and luxury cars at Nandur Naka."
+        title={seo.title}
+        description={seo.description}
         canonicalPath="/"
-        structuredData={structuredData}
+        ogImage={seo.ogImage}
+        structuredData={seo.structuredData}
       />
 
       {/* 1. Hero Section */}
@@ -91,18 +77,18 @@ export default function HomePage() {
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-36">
           <div className="max-w-2xl space-y-6">
             <p className="text-sm font-medium text-[#38BDF8] tracking-wide">
-              Nashik <span aria-hidden="true">·</span> Aurangabad Road, Nandur Naka
+              Best Used Car Showroom in Nashik <span aria-hidden="true">·</span> Aurangabad Road, Nandur Naka
             </p>
 
             <h1
               className="font-display font-bold text-white tracking-tight leading-[1.08]"
               style={{ fontSize: 'clamp(2.25rem, 4.3vw, 3.75rem)', textWrap: 'balance' }}
             >
-              Find Your Perfect Pre-Owned Car in Nashik.
+              Certified Second Hand Cars in Nashik.
             </h1>
 
             <p className="text-base sm:text-lg text-zinc-200 leading-relaxed max-w-xl">
-              Backed by over <strong className="font-semibold text-white">10+ years of automotive experience</strong>, MD Motors brings quality-inspected hatchbacks, sedans, SUVs, and luxury pre-owned cars together under one roof with transparent guidance.
+              Backed by over <strong className="font-semibold text-white">10+ years of automotive trust</strong>, MD Motors is the best used car showroom in Nashik for inspected 1st-owner hatchbacks, sedans, SUVs, and luxury pre-owned cars with verified service history.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3.5 pt-2">
@@ -263,10 +249,19 @@ export default function HomePage() {
                   <span>Read About MD Motors</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
-                <div className="inline-flex items-center gap-2 text-sm text-zinc-700">
+                <Link
+                  to="/guides"
+                  className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-zinc-900 bg-zinc-100 hover:bg-zinc-200 rounded-md transition-colors"
+                >
+                  <span>Nashik Buying Guides</span>
+                </Link>
+                <Link
+                  to="/faq"
+                  className="min-h-[44px] inline-flex items-center gap-1.5 text-sm font-semibold text-[#126AA2] hover:underline"
+                >
                   <ShieldCheck className="w-4 h-4 text-[#1B86C9]" aria-hidden="true" />
-                  <span>Quality Assurance & Personalized Assistance</span>
-                </div>
+                  <span>FAQs &amp; MH15 RC Help</span>
+                </Link>
               </div>
             </div>
           </div>

@@ -7,6 +7,9 @@ import InventoryPage from './pages/InventoryPage';
 import CarDetailsPage from './pages/CarDetailsPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
+import FaqPage from './pages/FaqPage';
+import GuidesIndexPage from './pages/GuidesIndexPage';
+import GuideDetailPage from './pages/GuideDetailPage';
 import FeedSchemaPage from './pages/FeedSchemaPage';
 
 function ScrollToTop() {
@@ -17,9 +20,9 @@ function ScrollToTop() {
   return null;
 }
 
-export default function App() {
+export function AppRoutes() {
   return (
-    <BrowserRouter>
+    <>
       <ScrollToTop />
       <div className="min-h-screen flex flex-col bg-white text-zinc-900">
         <Navbar />
@@ -31,12 +34,24 @@ export default function App() {
             <Route path="/cars/:slug/" element={<CarDetailsPage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/contact" element={<ContactPage />} />
+            <Route path="/faq" element={<FaqPage />} />
+            <Route path="/guides" element={<GuidesIndexPage />} />
+            <Route path="/guides/:slug" element={<GuideDetailPage />} />
+            <Route path="/guides/:slug/" element={<GuideDetailPage />} />
             <Route path="/feed-schema" element={<FeedSchemaPage />} />
             <Route path="*" element={<HomePage />} />
           </Routes>
         </main>
         <Footer />
       </div>
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AppRoutes />
     </BrowserRouter>
   );
 }

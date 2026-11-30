@@ -20,6 +20,7 @@ import {
   getVehiclePublicPath,
   getVehicleWhatsAppUrl,
 } from '../utils/links';
+import { getRouteSeoMeta, getVehicleFaqs } from '../utils/seo';
 
 export default function CarDetailsPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -80,45 +81,11 @@ export default function CarDetailsPage() {
   }
 
   const canonicalPath = getVehiclePublicPath(vehicle.slug);
+  const seo = getRouteSeoMeta(canonicalPath);
+  const vehicleFaqs = getVehicleFaqs(vehicle);
   const relatedVehicles = inventory.vehicles
     .filter((v) => v.id !== vehicle.id)
     .slice(0, 3);
-
-  const structuredData = {
-    '@context': 'https://schema.org',
-    '@type': ['Car', 'Product'],
-    name: `${vehicle.year} ${vehicle.brand} ${vehicle.model} ${vehicle.variant}`,
-    description: vehicle.description,
-    brand: {
-      '@type': 'Brand',
-      name: vehicle.brand,
-    },
-    model: vehicle.model,
-    vehicleModelDate: String(vehicle.year),
-    fuelType: vehicle.fuelType,
-    vehicleTransmission: vehicle.transmission,
-    bodyType: vehicle.bodyType,
-    color: vehicle.color,
-    mileageFromOdometer: {
-      '@type': 'QuantitativeValue',
-      value: vehicle.kilometres,
-      unitCode: 'KMT',
-    },
-    itemCondition: 'https://schema.org/UsedCondition',
-    image: vehicle.images.map((img) => `${business.siteUrl}${img.src}`),
-    offers: {
-      '@type': 'Offer',
-      price: vehicle.priceINR,
-      priceCurrency: 'INR',
-      availability: 'https://schema.org/InStock',
-      url: `${business.siteUrl}${canonicalPath}`,
-      seller: {
-        '@type': 'AutoDealer',
-        name: business.fullTitle,
-        telephone: '+91-74982-65885',
-      },
-    },
-  };
 
   const activeImage = vehicle.images[activeImgIdx] ?? vehicle.images[0];
 
@@ -140,12 +107,12 @@ export default function CarDetailsPage() {
   return (
     <>
       <SeoHead
-        title={`${vehicle.year} ${vehicle.brand} ${vehicle.model} ${vehicle.variant} | MD Motors Nashik`}
-        description={`${vehicle.availabilityStatus}: ${vehicle.year} ${vehicle.brand} ${vehicle.model} ${vehicle.variant}, ${vehicle.fuelType}, ${vehicle.transmission}, ${formatKilometres(vehicle.kilometres)}. Enquire at MD Motors Nashik (${business.contact.phoneDisplay}).`}
+        title={seo.title}
+        description={seo.description}
         canonicalPath={canonicalPath}
         ogImage={vehicle.images[0]?.src}
         ogType="product"
-        structuredData={structuredData}
+        structuredData={seo.structuredData}
       />
 
       <div className="bg-[#F8FAFC] border-b border-zinc-200">
@@ -284,7 +251,7 @@ export default function CarDetailsPage() {
                 </div>
 
                 <h1 className="text-2xl sm:text-3xl font-bold text-zinc-950 tracking-tight">
-                  {vehicle.year} {vehicle.brand} {vehicle.model}
+                  {vehicle.year} {vehicle.brand} {vehicle.model} for Sale in Nashik
                 </h1>
                 <p className="text-base text-zinc-600 font-medium">{vehicle.variant}</p>
               </div>
@@ -392,6 +359,26 @@ export default function CarDetailsPage() {
                     </div>
                   ))}
                 </dl>
+              </div>
+
+              {/* Vehicle-Specific FAQ Section (Synced with FAQPage JSON-LD) */}
+              <div className="space-y-4 pt-2">
+                <h2 className="text-2xl font-bold text-zinc-950">
+                  Buyer FAQs for This {vehicle.brand} {vehicle.model}
+                </h2>
+                <div className="space-y-3">
+                  {vehicleFaqs.map((faq) => (
+                    <div
+                      key={faq.question}
+                      className="bg-[#F8FAFC] border border-zinc-200 rounded-md p-4 space-y-1.5"
+                    >
+                      <h3 className="text-sm sm:text-base font-bold text-zinc-950">
+                        {faq.question}
+                      </h3>
+                      <p className="text-sm text-zinc-600 leading-relaxed">{faq.answer}</p>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
 

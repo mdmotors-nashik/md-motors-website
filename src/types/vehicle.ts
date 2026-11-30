@@ -30,6 +30,10 @@ export interface Vehicle {
   description: string;
   highlights: string[];
   images: VehicleImage[];
+  csvItemId?: string;
+  csvTitle?: string;
+  csvDescription?: string;
+  csvImageUrl?: string;
 }
 
 export interface InventoryData {

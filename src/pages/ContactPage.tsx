@@ -8,14 +8,19 @@ import {
   getPhoneHref,
   getWhatsAppUrl,
 } from '../utils/links';
+import { getRouteSeoMeta } from '../utils/seo';
 
 export default function ContactPage() {
+  const seo = getRouteSeoMeta('/contact');
+
   return (
     <>
       <SeoHead
-        title="Contact Us | MD Motors – Nandur Naka, Nashik"
-        description={`Visit MD Motors at ${business.address.formatted}. Call or WhatsApp ${business.contact.phoneDisplay} for pre-owned car enquiries and directions.`}
+        title={seo.title}
+        description={seo.description}
         canonicalPath="/contact"
+        ogImage={seo.ogImage}
+        structuredData={seo.structuredData}
       />
 
       <section className="bg-zinc-950 text-white py-14 sm:py-18 border-b border-zinc-800">

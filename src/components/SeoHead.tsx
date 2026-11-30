@@ -6,8 +6,8 @@ interface SeoHeadProps {
   description: string;
   canonicalPath: string;
   ogImage?: string;
-  ogType?: 'website' | 'product';
-  structuredData?: Record<string, unknown>;
+  ogType?: 'website' | 'product' | 'article';
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
@@ -56,25 +56,26 @@ export default function SeoHead({
     }
     canonicalEl.setAttribute('href', fullUrl);
 
-    const scriptId = 'mdm-dynamic-jsonld';
-    const existingScript = document.getElementById(scriptId);
-    if (existingScript) {
-      existingScript.remove();
-    }
+    // Clear previously injected dynamic JSON-LD nodes
+    document.querySelectorAll('script[data-mdm-jsonld="true"]').forEach((n) => n.remove());
 
-    if (structuredData) {
+    const schemas = structuredData
+      ? Array.isArray(structuredData)
+        ? structuredData
+        : [structuredData]
+      : [];
+
+    schemas.forEach((schema, index) => {
       const script = document.createElement('script');
-      script.id = scriptId;
+      script.id = `mdm-dynamic-jsonld-${index}`;
+      script.setAttribute('data-mdm-jsonld', 'true');
       script.type = 'application/ld+json';
-      script.textContent = JSON.stringify(structuredData);
+      script.textContent = JSON.stringify(schema);
       document.head.appendChild(script);
-    }
+    });
 
     return () => {
-      const cleanupScript = document.getElementById(scriptId);
-      if (cleanupScript) {
-        cleanupScript.remove();
-      }
+      document.querySelectorAll('script[data-mdm-jsonld="true"]').forEach((n) => n.remove());
     };
   }, [title, description, canonicalPath, ogImage, ogType, structuredData]);
 

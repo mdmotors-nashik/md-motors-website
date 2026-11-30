@@ -23,7 +23,7 @@ export default function Footer() {
               />
             </Link>
             <p className="text-sm leading-relaxed text-zinc-400 max-w-md">
-              {business.tagline} Backed by {business.experienceYears} years of trusted automotive experience across inspected hatchbacks, sedans, SUVs, and luxury cars in Nashik.
+              {business.tagline} Backed by {business.experienceYears} years of trusted automotive experience across inspected second hand hatchbacks, sedans, SUVs, and luxury cars in Nashik.
             </p>
           </div>
 
@@ -42,18 +42,23 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/faq" className="text-zinc-400 hover:text-[#38BDF8] transition-colors">
+                  FAQ &amp; Buying Help
+                </Link>
+              </li>
+              <li>
+                <Link to="/guides" className="text-zinc-400 hover:text-[#38BDF8] transition-colors">
+                  Nashik Buying Guides
+                </Link>
+              </li>
+              <li>
                 <Link to="/about" className="text-zinc-400 hover:text-[#38BDF8] transition-colors">
                   About MD Motors
                 </Link>
               </li>
               <li>
                 <Link to="/contact" className="text-zinc-400 hover:text-[#38BDF8] transition-colors">
-                  Contact & Directions
-                </Link>
-              </li>
-              <li>
-                <Link to="/feed-schema" className="text-zinc-400 hover:text-[#38BDF8] transition-colors">
-                  Product Feed Schema
+                  Contact &amp; Directions
                 </Link>
               </li>
             </ul>
@@ -101,10 +106,10 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom Copyright & Sample Disclosure */}
+        {/* Bottom Copyright */}
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-zinc-500">
           <p>
-            © {new Date().getFullYear()} {business.fullTitle}. All rights reserved.
+            © 2026 {business.fullTitle}. All rights reserved.
           </p>
           <p>
             Vehicles are subject to prior sale. Confirm current showroom availability directly at {business.contact.phoneDisplay}.

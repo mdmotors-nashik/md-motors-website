@@ -1,9 +1,25 @@
+User-agent: Googlebot
+Allow: /
 
-User-agent: *
+User-agent: Bingbot
 Allow: /
 
 User-agent: OAI-SearchBot
 Allow: /
 
-Sitemap: https://mdmotors.aclclouds.online/sitemap.xml
+User-agent: GPTBot
+Allow: /
 
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://mdmotors.aclclouds.online/sitemap.xml

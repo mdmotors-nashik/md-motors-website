@@ -4,6 +4,7 @@ import SeoHead from '../components/SeoHead';
 import VehicleCard from '../components/VehicleCard';
 import { inventory } from '../utils/productFeed';
 import { business, getWhatsAppUrl } from '../utils/links';
+import { getRouteSeoMeta } from '../utils/seo';
 
 type SortOption = 'year-desc' | 'price-asc' | 'price-desc' | 'km-asc';
 
@@ -87,12 +88,16 @@ export default function InventoryPage() {
     setSortBy('year-desc');
   };
 
+  const seo = getRouteSeoMeta('/inventory');
+
   return (
     <>
       <SeoHead
-        title="Available Pre-Owned Cars in Nashik | MD Motors Inventory"
-        description="Browse MD Motors verified pre-owned car inventory in Nashik. Filter by brand, price, manufacturing year, fuel type, transmission, and body type."
+        title={seo.title}
+        description={seo.description}
         canonicalPath="/inventory"
+        ogImage={seo.ogImage}
+        structuredData={seo.structuredData}
       />
 
       {/* Page Header */}
@@ -100,13 +105,13 @@ export default function InventoryPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="space-y-2.5 max-w-2xl">
             <p className="text-sm font-semibold text-[#38BDF8]">
-              Live Showroom Inventory
+              Live Showroom Stock · MD Motors Nashik
             </p>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">
-              Available Cars
+              Second Hand Cars for Sale in Nashik
             </h1>
             <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
-              Filter inspected hatchbacks, sedans, SUVs, MPVs, and luxury cars by brand, budget, year, fuel type, and transmission.
+              Browse inspected used diesel and petrol hatchbacks, sedans, and SUVs at our Nandur Naka showroom. Compare prices, verified kilometers, and 1st-owner service history, or book a test drive.
             </p>
           </div>
           <a

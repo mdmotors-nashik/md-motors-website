@@ -1,9 +1,13 @@
 {
   "schemaVersion": "1.0",
-  "disclaimer": "Live showroom inventory at MD Motors, Nashik. Sync public/products.csv and public/sitemap.xml whenever any vehicle is added, updated, or marked sold.",
+  "disclaimer": "Live showroom inventory at MD Motors, Nashik. Sync public/products.csv, public/sitemap.xml, and public/llms.txt whenever any vehicle is added, updated, or marked sold.",
   "vehicles": [
     {
       "id": "mdm-vw-polo-highline-2013",
+      "csvItemId": "MDM-2013-VW-POLO-HL-01",
+      "csvTitle": "2013 Volkswagen Polo Highline 1.2 TDI Diesel",
+      "csvDescription": "December 2013 Volkswagen Polo Highline Diesel, 45,000 km with complete service history, 1st Owner, 5-Speed Manual, Insurance valid till December 2026. Offer price ₹3,71,000 (Slightly Negotiable) at MD Motors, Nashik.",
+      "csvImageUrl": "https://mdmotors.aclclouds.online/assets/aistudio/polo-2013-front_43838edf.jpg",
       "slug": "volkswagen-polo-highline-2013",
       "isDemoSample": false,
       "featured": true,
@@ -37,33 +41,37 @@
       "images": [
         {
           "src": "/assets/aistudio/polo-2013-front_43838edf.jpg",
-          "alt": "2013 Volkswagen Polo Highline 1.2 TDI front view at MD Motors Nashik",
+          "alt": "2013 Volkswagen Polo Highline Front View for sale at MD Motors Nashik",
           "caption": "Front View"
         },
         {
           "src": "/assets/aistudio/polo-2013-side_ab5aac28.jpg",
-          "alt": "2013 Volkswagen Polo Highline 1.2 TDI side three-quarter exterior view",
+          "alt": "2013 Volkswagen Polo Highline Side Profile for sale at MD Motors Nashik",
           "caption": "Side Profile"
         },
         {
           "src": "/assets/aistudio/polo-2013-seats_203c72e8.jpg",
-          "alt": "2013 Volkswagen Polo Highline clean rear fabric seats interior",
+          "alt": "2013 Volkswagen Polo Highline Rear Seats for sale at MD Motors Nashik",
           "caption": "Rear Seats"
         },
         {
           "src": "/assets/aistudio/polo-2013-backside_451cf91d.jpg",
-          "alt": "2013 Volkswagen Polo Highline 1.2 TDI rear three-quarter view",
+          "alt": "2013 Volkswagen Polo Highline Rear View for sale at MD Motors Nashik",
           "caption": "Rear View"
         },
         {
           "src": "/assets/aistudio/polo-2013-interior_756ea5f4.jpg",
-          "alt": "2013 Volkswagen Polo Highline dashboard, climate control AC, and multi-function steering wheel",
+          "alt": "2013 Volkswagen Polo Highline Dashboard & Cabin for sale at MD Motors Nashik",
           "caption": "Dashboard & Cabin"
         }
       ]
     },
     {
       "id": "mdm-ms-brezza-zdi-plus-2016",
+      "csvItemId": "MDM-2016-MS-BREZZA-ZDI-01",
+      "csvTitle": "2016 Maruti Suzuki Vitara Brezza ZDi+ Dual Tone Diesel",
+      "csvDescription": "2016 Maruti Suzuki Vitara Brezza ZDi+ Dual Tone (Push Button Start) Diesel Manual, MH15 Nashik registered, Single Owner, 91,000 km, Brand New Tyres, Full Insurance. Offer price ₹6,75,000 (Slightly Negotiable) at MD Motors, Nashik.",
+      "csvImageUrl": "https://mdmotors.aclclouds.online/assets/brezza-2016-front.jpg",
       "slug": "maruti-suzuki-brezza-zdi-plus-2016",
       "isDemoSample": false,
       "featured": true,
@@ -97,33 +105,37 @@
       "images": [
         {
           "src": "/assets/aistudio/brezza-2016-front_1b8c3c87.jpg",
-          "alt": "2016 Maruti Suzuki Vitara Brezza ZDi+ Dual Tone front view at MD Motors Nashik",
+          "alt": "2016 Maruti Suzuki Vitara Brezza ZDi+ Dual Tone Front View for sale at MD Motors Nashik",
           "caption": "Front View"
         },
         {
           "src": "/assets/aistudio/brezza-2016-side_b4f2981f.jpg",
-          "alt": "2016 Maruti Suzuki Vitara Brezza ZDi+ Dual Tone side three-quarter view",
+          "alt": "2016 Maruti Suzuki Vitara Brezza ZDi+ Dual Tone Side Profile for sale at MD Motors Nashik",
           "caption": "Side Profile"
         },
         {
           "src": "/assets/aistudio/brezza-2016-rear_53719f9b.jpg",
-          "alt": "2016 Maruti Suzuki Vitara Brezza ZDi+ Dual Tone rear three-quarter view with MH15 registration",
+          "alt": "2016 Maruti Suzuki Vitara Brezza ZDi+ Dual Tone Rear View for sale at MD Motors Nashik",
           "caption": "Rear View"
         },
         {
           "src": "/assets/aistudio/brezza-2016-interior_b0396562.jpg",
-          "alt": "2016 Maruti Suzuki Vitara Brezza ZDi+ interior seats and door trim",
+          "alt": "2016 Maruti Suzuki Vitara Brezza ZDi+ Dual Tone Interior & Seating for sale at MD Motors Nashik",
           "caption": "Interior & Seating"
         },
         {
           "src": "/assets/aistudio/brezza-2016-dashboard_387b9976.jpg",
-          "alt": "2016 Maruti Suzuki Vitara Brezza ZDi+ dashboard, touchscreen infotainment, and steering controls",
+          "alt": "2016 Maruti Suzuki Vitara Brezza ZDi+ Dual Tone Dashboard & Controls for sale at MD Motors Nashik",
           "caption": "Dashboard & Controls"
         }
       ]
     },
     {
       "id": "mdm-kia-seltos-htxp-2019",
+      "csvItemId": "MDM-2019-KIA-SELTOS-HTXP-01",
+      "csvTitle": "2019 Kia Seltos HTX Plus 1.5 Diesel Manual",
+      "csvDescription": "2019 Kia Seltos HTX+ Top-End Diesel Manual, 1st Owner, 51,000 km with timely showroom service history, Brand New Tyres & New Battery, Sunroof, Ventilated Power Seats, Push Start, Projector Headlamps, Climate Control AC, Parking Sensors. Price ₹11,90,000 at MD Motors, Nashik.",
+      "csvImageUrl": "https://mdmotors.aclclouds.online/assets/seltos-2019-front.jpg",
       "slug": "kia-seltos-htx-plus-2019",
       "isDemoSample": false,
       "featured": true,
@@ -157,27 +169,27 @@
       "images": [
         {
           "src": "/assets/aistudio/seltos-2019-front_b56324f9.jpg",
-          "alt": "2019 Kia Seltos HTX Plus 1.5 Diesel front view at MD Motors Nashik",
+          "alt": "2019 Kia Seltos HTX Plus (Top-End) Front View for sale at MD Motors Nashik",
           "caption": "Front View"
         },
         {
           "src": "/assets/aistudio/seltos-2019-side_a29635ac.jpg",
-          "alt": "2019 Kia Seltos HTX Plus 1.5 Diesel side three-quarter view",
+          "alt": "2019 Kia Seltos HTX Plus (Top-End) Side Profile for sale at MD Motors Nashik",
           "caption": "Side Profile"
         },
         {
           "src": "/assets/aistudio/seltos-2019-rear_f162c40e.jpg",
-          "alt": "2019 Kia Seltos HTX Plus 1.5 Diesel rear three-quarter exterior view",
+          "alt": "2019 Kia Seltos HTX Plus (Top-End) Rear View for sale at MD Motors Nashik",
           "caption": "Rear View"
         },
         {
           "src": "/assets/aistudio/seltos-2019-interior_794585fd.jpg",
-          "alt": "2019 Kia Seltos HTX Plus ventilated seats and cabin interior",
+          "alt": "2019 Kia Seltos HTX Plus (Top-End) Interior & Cabin for sale at MD Motors Nashik",
           "caption": "Interior & Cabin"
         },
         {
           "src": "/assets/aistudio/seltos-2019-dashboard_864de995.jpg",
-          "alt": "2019 Kia Seltos HTX Plus electric sunroof, touchscreen infotainment, and climate control dashboard",
+          "alt": "2019 Kia Seltos HTX Plus (Top-End) Sunroof & Dashboard for sale at MD Motors Nashik",
           "caption": "Sunroof & Dashboard"
         }
       ]

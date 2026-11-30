@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, MessageCircle, Phone } from 'lucide-react';
 import SeoHead from '../components/SeoHead';
 import { business, getPhoneHref, getWhatsAppUrl } from '../utils/links';
+import { getRouteSeoMeta } from '../utils/seo';
 
 const INSPECTION_IMAGE = '/src/assets/images/showroom_inspection_clean_1795694237087.jpg';
 
@@ -29,22 +30,26 @@ const segments = [
 ];
 
 export default function AboutPage() {
+  const seo = getRouteSeoMeta('/about');
+
   return (
     <>
       <SeoHead
-        title="About Us | MD Motors – The Best Used Car Mall in Nashik"
-        description="Learn about MD Motors in Nashik. Over 10+ years of experience offering quality-inspected pre-owned hatchbacks, sedans, SUVs, and luxury cars with transparent service."
+        title={seo.title}
+        description={seo.description}
         canonicalPath="/about"
+        ogImage={seo.ogImage}
+        structuredData={seo.structuredData}
       />
 
       <section className="bg-zinc-950 text-white py-14 sm:py-20 border-b border-zinc-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl space-y-4">
-          <p className="text-sm font-semibold text-[#38BDF8]">About MD Motors</p>
+          <p className="text-sm font-semibold text-[#38BDF8]">About MD Motors Nashik</p>
           <h1
             className="text-3xl sm:text-5xl font-bold tracking-tight"
             style={{ textWrap: 'balance' }}
           >
-            10+ Years of Trusted Pre-Owned Car Expertise in Nashik
+            Trusted Pre-Owned Car Dealer on Aurangabad Road, Nashik
           </h1>
           <p className="text-base sm:text-lg text-zinc-300 leading-relaxed max-w-2xl">
             {business.description}
@@ -56,13 +61,13 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
           <div className="lg:col-span-6 space-y-6 flex flex-col justify-center">
             <h2 className="text-3xl font-bold text-zinc-950 tracking-tight">
-              Quality Assurance & Customer-First Guidance
+              Transparent Pricing, RC Transfer &amp; Car Finance Assistance
             </h2>
             <p className="text-base text-zinc-600 leading-relaxed">
-              Buying a second-hand vehicle requires clarity at every step—from mechanical condition and odometer authenticity to ownership history and RTO paperwork. Over the past decade at Aurangabad Road, Nandur Naka, MD Motors has built long-standing relationships across Nashik by focusing on honest evaluations rather than hurried sales.
+              Buying an inspected used car requires clarity at every step—from mechanical condition and odometer authenticity to ownership history and Maharashtra RTO paperwork. Over the past decade at Aurangabad Road, Nandur Naka, MD Motors has earned Nashik buyers’ trust through transparent pricing and honest vehicle evaluations.
             </p>
             <p className="text-base text-zinc-600 leading-relaxed">
-              Whether you are upgrading your family car, buying your first hatchback, or evaluating a pre-owned luxury sedan, our advisors take the time to understand your budget, daily driving requirements, and maintenance expectations.
+              From MH15 Nashik RC transfer support and inter-district NOC guidance to used car finance and EMI assistance, our showroom team supports you end-to-end whether you are choosing your first hatchback or upgrading to a family SUV.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <Link
