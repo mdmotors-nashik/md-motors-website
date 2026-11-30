@@ -14,7 +14,7 @@ const GUIDES_PATH = path.join(ROOT_DIR, 'src/data/guides.json');
 const LLMS_PATH = path.join(ROOT_DIR, 'public/llms.txt');
 
 const GEMINI_ENDPOINT =
-  'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent';
+  'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent';
 
 const TOPIC_POOL = [
   'MH15 Nashik RTO RC transfer, NOC, or Form 29/30/35 rules',
@@ -94,7 +94,6 @@ ${existingListText}${attempt > 1 ? '\n\nNote: Previous attempt overlapped with a
         },
       ],
       generationConfig: {
-        temperature: 0.7,
         responseMimeType: 'application/json',
         responseSchema: {
           type: 'OBJECT',
